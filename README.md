@@ -138,10 +138,13 @@ cd client && npm test && npm run build
 ## Screenshots
 
 ### Dashboard
-[screenshots/Dashboard.png]
+<img width="1259" height="707" alt="Dashboard" src="https://github.com/user-attachments/assets/dd7457af-e447-431c-b2fe-ac5dcba57510" />
+
 
 ### Analytics 
-[screenshots/analytics%20.png]
+<img width="1247" height="679" alt="analytics " src="https://github.com/user-attachments/assets/f197f289-487b-45a8-ab2f-07902d4955f6" /><img width="972" height="640" alt="analytics2" src="https://github.com/user-attachments/assets/d4471926-9121-4c3a-a831-fe9988a87f5c" />
+
+
 
 ### Analytics2
 [screenshots/analytics2.png]
