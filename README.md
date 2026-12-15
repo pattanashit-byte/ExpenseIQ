@@ -166,16 +166,22 @@ cd client && npm test && npm run build
 
 ## Frigga Cloud Code0 Activities
 
-## Frigga Cloud Code0 Activities
-
-The **Frigga Cloud Code0** VS Code extension was installed and used during development for targeted security and edge-case code review:
+The **Frigga Cloud Code0** VS Code extension was installed and used during development for targeted security and edge-case code reviews:
 
 1. **JWT Authentication & Session Invalidation Audit (`server/src/middleware/authMiddleware.js`, `server/src/models/User.js`, `server/src/tests/accountAndOtp.test.js`)**
    - **Prompt:** *"Review this JWT authentication middleware for edge cases in token expiry and passwordChangedAt session invalidation."*
    - **Key Findings Identified by Code0:**
-     - **[P2] Same-Second Password Change Boundary:** Identified that backdating `passwordChangedAt` by 1 second against second-precision JWT `iat` claims leaves a brief (~1s) window where a token issued earlier in the same second as a password change could remain valid (and noted that `accountAndOtp.test.js` waits 1.1s before changing the password). Recommended a per-user `tokenVersion` counter or token revocation store if immediate sub-second invalidation is required.
-     - **[P3] Explicit `exp` & `iat` Claim Enforcement:** Confirmed expired tokens are properly rejected with `401` via the centralized error handler, and recommended explicitly requiring valid `exp` and numeric `iat` claims in `authMiddleware.js` as defense-in-depth against future/alternate token issuers.
-   - **Takeaway:** Verified existing `401` expiry handling and recorded `tokenVersion`-based revocation and strict `exp`/`iat` checks as tracked production security enhancements.
+     - **[P2] Same-Second Password Change Boundary:** Identified that backdating `passwordChangedAt` by 1 second against second-precision JWT `iat` claims leaves a brief (~1s) window where a token issued earlier in the same second as a password change could remain valid (noting that `accountAndOtp.test.js` waits 1.1s before changing the password). Recommended a per-user `tokenVersion` counter or token revocation store if immediate sub-second invalidation is required.
+     - **[P3] Explicit `exp` & `iat` Claim Enforcement:** Confirmed expired tokens properly flow to the error handler with `401`, and recommended explicitly requiring valid `exp` and numeric `iat` claims in `authMiddleware.js` as defense-in-depth against alternate or future token issuers.
+   - **Takeaway:** Verified existing `401` expiry handling and recorded `tokenVersion`-based revocation and strict `exp`/`iat` checks as tracked production hardening items.
+
+2. **CSV Export Security & RFC-4180 Compliance Audit (`server/src/controllers/reportController.js`)**
+   - **Prompt:** *"Review the CSV export logic for RFC-4180 escaping and spreadsheet formula-injection safety."*
+   - **Key Findings Identified by Code0:**
+     - **[P2] LF vs. RFC-4180 CRLF Line Endings (`reportController.js:363`):** Flagged that exported CSV records are joined with `\n` (LF) rather than `\r\n` (CRLF), which strict RFC-4180 consumers expect.
+     - **[P2] Leading LF in Formula-Injection Guard (`reportController.js:15`):** Noted that the formula-injection sanitizer checks leading `=`, `+`, `-`, `@`, tab, and CR, but omits leading LF (`\n`). While standard transaction create/update routes trim input, records written through other paths could reach export without neutralization.
+     - **Test Coverage Gap:** Highlighted that existing tests verify CSV headers and transaction rows, and recommended adding assertions for CRLF endings, quoted escaping, and formula-like values.
+   - **Takeaway:** Documented CRLF line-ending alignment, leading-LF formula sanitization, and expanded CSV edge-case tests as concrete next hardening improvements.
 
 ## Known Limitations & Future Improvements
 
