@@ -2,6 +2,8 @@
 
 ExpenseIQ is a full-stack **MERN** personal finance web application built to help users track income and expenses, manage monthly category budgets, analyze spending trends, export financial reports, organize custom transaction categories, and manage account security with both Email/Password and Mobile OTP authentication.
 
+**Live Demo:** https://expense-iq-jt5y.vercel.app
+
 ## Key Features
 
 - **Authentication & Account Security**
