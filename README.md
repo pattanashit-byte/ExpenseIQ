@@ -137,17 +137,32 @@ cd client && npm test && npm run build
 
 ## Screenshots
 
-| Dashboard | Transactions |
-| :---: | :---: |
-| [screenshots/dashboard.png] | [screenshots/transactions.png] |
+### Dashboard
+[screenshots/Dashboard.png]
 
-| Budgets | Analytics |
-| :---: | :---: |
-| [screenshots/budgets.png] | [screenshots/analytics.png] |
+### Analytics 
+[screenshots/analytics%20.png]
 
-| Reports | Settings & Custom Categories |
-| :---: | :---: |
-| [screenshots/reports.png] | [screenshots/settings.png] |
+### Analytics2
+[screenshots/analytics2.png]
+
+### Budgets
+[screenshots/budgets.png]
+
+### Reports
+[screenshots/reports.png]
+
+### Reports2
+[screenshots/reports2.png]
+
+### Settings
+[screenshots/settings.png]
+
+### Settings2
+[screenshots/settings2.png]
+
+### Transactions
+[screenshots/transactions.png]
 
 ## Frigga Cloud Code0 Activities
 

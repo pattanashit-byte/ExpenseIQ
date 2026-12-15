@@ -14,17 +14,6 @@ const transactionSchema = new mongoose.Schema(
       required: [true, 'User ID is required'],
       index: true,
     },
-    accountId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Account',
-      default: null,
-      index: true,
-    },
-    toAccountId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Account',
-      default: null,
-    },
     title: {
       type: String,
       required: [true, 'Transaction title is required'],
@@ -58,7 +47,6 @@ const transactionSchema = new mongoose.Schema(
           const update = typeof this.getUpdate === 'function' ? this.getUpdate() : null;
           const type = this.type || update?.$set?.type || update?.type;
           if (!userId || !type) return Boolean(value && value.trim().length >= 2);
-          if (type === 'transfer') return true;
           const result = await isValidCategoryForUser(userId, type, value);
           return result.valid;
         },
