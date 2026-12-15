@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Production builds
+client/dist/
+build/
+
+# Logs & test coverage
+*.log
+npm-debug.log*
+coverage/
+
+# macOS & IDE files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
