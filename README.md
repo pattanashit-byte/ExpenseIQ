@@ -142,30 +142,36 @@ cd client && npm test && npm run build
 
 
 ### Analytics 
-<img width="1247" height="679" alt="analytics " src="https://github.com/user-attachments/assets/f197f289-487b-45a8-ab2f-07902d4955f6" /><img width="972" height="640" alt="analytics2" src="https://github.com/user-attachments/assets/d4471926-9121-4c3a-a831-fe9988a87f5c" />
+<img width="1247" height="679" alt="analytics " src="https://github.com/user-attachments/assets/f197f289-487b-45a8-ab2f-07902d4955f6" />
 
 
 
 ### Analytics2
-[screenshots/analytics2.png]
+<img width="972" height="640" alt="analytics2" src="https://github.com/user-attachments/assets/d4471926-9121-4c3a-a831-fe9988a87f5c" />
 
 ### Budgets
-[screenshots/budgets.png]
+<img width="1266" height="683" alt="budgets" src="https://github.com/user-attachments/assets/78cbed7b-c68a-46b2-92c8-8c4b5e017d1d" />
+
 
 ### Reports
-[screenshots/reports.png]
+<img width="1251" height="578" alt="reports" src="https://github.com/user-attachments/assets/ea15fef6-e406-41ea-bfc8-35e3bdbf543a" />
+
 
 ### Reports2
-[screenshots/reports2.png]
+<img width="1244" height="686" alt="reports2" src="https://github.com/user-attachments/assets/ccb6bf14-38c7-479e-bbeb-fd775dd90bc4" />
+
 
 ### Settings
-[screenshots/settings.png]
+<img width="1252" height="693" alt="settings" src="https://github.com/user-attachments/assets/9760f3f9-7f39-43b0-9fda-d8b9ccfa9b38" />
+
 
 ### Settings2
-[screenshots/settings2.png]
+<img width="964" height="635" alt="settings2" src="https://github.com/user-attachments/assets/83dbb5bd-09c7-48c5-9b02-f1089753e163" />
+
 
 ### Transactions
-[screenshots/transactions.png]
+<img width="1277" height="672" alt="transactions" src="https://github.com/user-attachments/assets/d54817a9-b93d-49e5-bdde-f5fe250fafa8" />
+
 
 ## Frigga Cloud Code0 Activities
 
